@@ -1,0 +1,20 @@
+01|[quietly] For years, sailors heard an echo that made no sense. Their instruments found the bottom of the ocean... hundreds of meters above the seabed.
+02|[mysteriously] And then, at dusk... the bottom began to rise.
+03|[awed] It was alive. Tiny fish, squid, and drifting animals, so thick in the darkness that together, they sent back an echo powerful enough to impersonate the floor of the sea.
+04|[serious] One day in the eastern Pacific, the center of those echoes lay three hundred and thirty meters down. That night... just ninety-two.
+05|In daylight, the deep offers shelter. Under cover of darkness, they rise to feed.
+06|[softly] Cross the surface. Listen.
+07|On a spring night over Belgium and the Netherlands, weather radar picked up another migration. Layer upon layer of birds... flying through what looked, from the ground, like empty sky.
+08|[thoughtfully] To measure all this movement, you need something you can trust to stand still.
+09|[quietly] In the Amazon, even the ground will let you down.
+10|Watch the water climb the trunks of the trees. Every season, the rivers spread into the forest. The flood leaves a mark. But a mark on a tree can only tell you how high the water rose... relative to the tree.
+11|[serious] In the Brazilian city of Manaus, a receiver measures its position against satellites in orbit. As water collects across the basin, its weight presses down on the crust of the Earth.
+12|[in awe] In twenty fourteen, between June and November, as the waters receded, the ground beneath that receiver rose more than six centimeters.
+13|[softly] A forest can move under the weight of water. What could move the air... around an entire planet?
+14|[grave] January fifteenth, twenty twenty-two. In the South Pacific, a volcano erupts near the islands of Tonga.
+15|The violence of the eruption compresses the air. A pressure wave spreads out from the volcano, racing across the surface of the Earth at more than three hundred meters a second.
+16|[serious] Nine hours later, in Baton Rouge, Louisiana, a handmade pressure sensor registers a change. The signal we heard at the beginning... was that measurement, turned into sound.
+17|[building intensity] Now follow the other side of the wave. The part that set out in the opposite direction. Over oceans. Across continents. Past the point on Earth farthest from the eruption.
+18|To reach the very same instrument, this part of the wave must travel more than twenty-nine thousand kilometers.
+19|[quietly] In Louisiana, midnight comes and goes.
+20|[softly] Seventeen hours after the first signal... the second arrives.

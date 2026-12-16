@@ -1,0 +1,89 @@
+#include <metal_raytracing>
+using namespace raytracing;
+struct TreeVertex{packed_float3 p; float u,v;uint id;};
+typedef device const TreeVertex* Stand;
+float3 sunlit(Tex no,float3 rd,float3 L,float t,float distance){
+ float r=length(rd-L);
+ float2 dir=float2(rd.x-L.x,rd.y-L.y);
+ float angle=atan2(dir.x,-dir.y);
+ float4 haze=N(no,rd.xy*.059+t*.0009);
+ float4 rays=N(no,float2(angle*.146,t*.004),.58);
+ float axis=(.52*sq(rays.y)+.34*sq(rays.z)+.21*sq(rays.w));
+ float3 sky=float3(.023,.107,.118)*(.75+.52*haze.z);
+ sky+=float3(.426,.257,.108)*glow(r*2.88)*(.54+.38*haze.w);
+ sky+=float3(.787,.64,.334)*glow(r*12.61);
+ return sky*min(1.,distance*.322)+float3(1.7,1.21,.52)*axis*glow(2.46*r)*(.3+distance*.032);
+}
+float3 getForest(Tex no,Stand a,primitive_acceleration_structure scene,float3 rd,float3 ro,float t,float3 light,float farT,thread float &hit){
+ intersector<triangle_data> tr;
+ tr.assume_geometry_type(geometry_type::triangle);
+ ray r;r.origin=ro;r.direction=rd;r.min_distance=.002f;r.max_distance=farT;
+ auto i=tr.intersect(r,scene);
+ if(i.type==intersection_type::none){
+  hit=farT;
+  return sunlit(no,rd,light,t,48.)+float3(6.9,4.93,1.97)*glow(49.*length(rd-light));
+ }
+ hit=i.distance;
+ float3 p=ro+rd*hit;
+ uint k=i.primitive_id*3;
+ float2 b=i.triangle_barycentric_coord;
+ TreeVertex A=a[k],B=a[k+1],D=a[k+2];
+ float3 x=float3(A.p),y=float3(B.p),z=float3(D.p);
+ float3 n=normalize(cross(y-x,z-x));
+ if(dot(n,rd)>0.)n=-n;
+ float2 st=float2(A.u,A.v)*(1.-b.x-b.y)+b.x*float2(B.u,B.v)+b.y*float2(D.u,D.v);
+ float lod=clamp(log2(hit*.68),.0,5.);
+ float4 m=N(no,p.xz*.42+.127*p.y,lod);
+ float4 moss=N(no,float2(p.x*.918+p.z*.398,p.y*.543)+.12*m.zw,lod);
+ float3 col=0;
+ float leaf=A.id==0?0.:1.;
+ float3 diff=float3(.235,.405,.357);
+ float3 warm=float3(1.62,1.13,.553);
+ float shade=1.;
+ if(hit<23.){
+  intersector<triangle_data> test;test.assume_geometry_type(geometry_type::triangle);test.accept_any_intersection(true);
+  ray shadow;
+  shadow.origin=p;shadow.min_distance=.005;shadow.max_distance=29.;shadow.direction=light;
+  auto o=test.intersect(shadow,scene);
+  shade=o.type==intersection_type::none?1.:.038;
+ }
+ float wetMark=1.029+.039*(moss.y-.5);
+ float moisture=S(wetMark+.018,wetMark-.02,p.y);
+ if(A.id==0){
+   float2 bark=float2(1.872*(p.x+p.z*.71),p.y*.329)+.092*m.gb+.03*moss.zw;
+   float4 g=N(no,bark+float2(.009*moss.g,.013*moss.b),lod);
+   float4 crack=N(no,bark*float2(2.1,6.03),lod);
+   float grooves=pow(sat(.91*g.z+.43*crack.w-.092),3.);
+   float lichen=S(.519,.72,moss.b*.46+moss.g*.62+.23*(g.g-.43));
+   float3 wood=mix(float3(.051,.021,.01),float3(.316,.184,.079),grooves);
+   float3 albedo=mix(wood,float3(.107,.196,.018)*(.5+m.w),lichen);
+   float l=length(float2(moss.w-.5,g.b-.5));
+   float4 micro=N(no,(p.xy+.35*p.z)*1.765,lod);
+   float scale=S(.09,.28,l);
+   albedo*=.47+.86*micro.z+.31*micro.a-.28*scale;
+   albedo+=float3(.194,.216,.117)*S(.61,.764,micro.b*.41+moss.y*.5+.159*crack.a)*scale;
+   albedo*=1.-moisture*.656;
+   albedo+=float3(.15,.099,.043)*glow((p.y-wetMark)*138.)*(.33+.87*crack.g);
+   n=normalize(n+float3((g.a-.54)*1.172,(crack.a-.51)*.37,(g.g-.53)*.93));
+   float fres=pow(1.-sat(dot(n,-rd)),4.);
+   col=albedo*(.692*diff+.52*diff*max(.0,n.y)+warm*shade*(.148+.95*max(.0,dot(n,light))));
+   col+=float3(.089,.142,.141)*fres*(.13+moisture*.69+.49*moss.w);
+   col+=float3(.76,.584,.328)*.193*pow(sat(dot(n,normalize(float3(-.46,.59,.453)))),24.)*(.15+moisture*sq(micro.w)+.21*crack.a);
+   col+=warm*pow(sat(dot(reflect(rd,n),light)),48.)*(.31+.65*moisture)*shade;
+ }else{
+   float tint=hash(float(A.id));
+   float3 alb=mix(float3(.017,.087,.033),float3(.175,.313,.035),sq(tint));
+   float rib=glow(st.x*37.)+.61*glow(13.*sin((st.y-abs(st.x)*.276)*26.));
+   float side=sat(-dot(n,light));
+   float translucence=(.264+.99*side)*shade+.138*sat(n.y);
+   col=alb*(.22*diff+warm*translucence)*(.42+.78*moss.b+.54*rib+.234*m.w);
+   col+=float3(.249,.318,.092)*shade*sat(side)*(.26+.57*rib)*S(.0,.28,st.y);
+   col+=float3(.519,.695,.472)*pow(sat(dot(reflect(rd,n),light)),127.)*(.11+.79*shade);
+   col+=float3(.064,.123,.066)*pow(1.-sat(dot(-rd,n)),5.)*.26;
+ }
+ float3 atm=sunlit(no,rd,light,t,hit);
+ float T=exp(-hit*.044);
+ col=mix(atm,col,T);
+ col+=float3(2.315,1.222,.54)*glow(length(rd-light)*22.)*(.186+1.-T);
+ return col;
+}

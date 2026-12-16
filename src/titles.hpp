@@ -1,0 +1,69 @@
+lower(4.65,10.25,"LOUISIANA   /   15 JAN 2022","BATON ROUGE","07:37 CST     /     RIDGE STATION");
+mid(15.0,22.8,"NIGHTFALL","THE FIRST MOVEMENT");
+lower(280.6,286.04,"LOUISIANA   /   16 JAN 2022","BATON ROUGE","00:39 CST     /     RIDGE STATION");
+if(t>=289.4){
+ double f=fade(289.4,295.2,.8,t);
+ txt("THE INVISIBLE PLANET",960,305,36,3.6,f,0,.5,.055);
+ txt("EVERY FRAME GENERATED IN CODE",960,427,19,3.7,f,1,.5,.092);
+ txt("PROCEDURAL GEOMETRY    /    METAL SHADERS    /    PHYSICAL DATA",960,494,15,2.5,f,0,.5,.077);
+ txt("CREATIVE CODING WITH OPENAI CODEX",960,647,18,2.7,f,0,.5,.07);
+ txt("NARRATION    /    ELEVEN V4 ON FAL",960,702,14,3.,f*.8,0,.5,.084);
+ double a=fade(295.25,300.,.75,t);
+ txt("OBSERVATIONS",960,261,21,4.1,a,1,.5,.09);
+ txt("MALASPINA    /    KLEVJER ET AL.    /    PANGAEA",960,381,18,2.3,a,0,.5);
+ txt("ENRAM    /    DESMET ET AL.    /    BELGIUM AND THE NETHERLANDS",960,448,18,2.3,a,0,.5);
+ txt("NAUS    /    NEVADA GEODETIC LABORATORY",960,515,18,2.3,a,0,.5);
+ txt("CHUNYAN LI    /    ISCIENCE    /    HUNGA ARRIVAL TIMES",960,582,18,2.3,a,0,.5);
+ txt("NATURAL EARTH    /    LAND AND RIVER COORDINATES",960,649,18,2.3,a,0,.5);
+ txt("NOAA    /    ETOPO1    /    AMANTE AND EAKINS",960,716,18,2.3,a,0,.5);
+ txt("MOTION BETWEEN OBSERVATIONS IS RECONSTRUCTED",960,837,14,2.8,a*.91,1,.5,.09);
+}
+lower(24,31.7,"01   /   MALASPINA EXPEDITION","EASTERN PACIFIC","14.53 N    118.77 W     /     27 MAY 2011");
+lower(59.1,72.9,"ACOUSTIC SURVEY   /   STATION 114","MALASPINA","WEIGHTED MEAN DEPTH    /    INTERPOLATED ASCENT");
+if(t>=57.&&t<73.5){
+ double f=fade(57.8,73.,1.,t);
+ for(int i=0;i<=4;i++)txt(to_string(i*100)+" M",214,173+143.64*i,12,2.35,f*.84,0,1,.093);
+ txt("DAY   /   330 M",1780,128,24,2.35,f*fade(58,68,1,t),1,1);
+ txt("NIGHT   /   92 M",1780,128,24,2.35,f*fade(68,73.5,.7,t),1,1);
+}
+lower(87.2,92.2,"07 APR 2013","ABOVE EUROPE","BELGIUM    /    THE NETHERLANDS");
+lower(93,104.4,"ENRAM   /   05 RADARS","BIRDS IN FLIGHT","MEAN RADAR DENSITY     /     07 - 08 APR 2013");
+if(t>91&&t<105){double f=fade(91.7,104.45,1.,t);
+for(int i=0;i<5;i++)txt(to_string(i)+" KM",191,763-147.42*i,13,2.1,f*.95,0,1,.082);
+txt("17:00 UTC",217,796,13,2.,f,1);txt("05:00 UTC",1702,796,13,2.,f,1,1);
+txt("HEIGHT BANDS   /   200 M",1699,118,13,2.6,f,0,1,.082);}
+lower(107.,115.5,"02   /   THE WEIGHT OF RAIN","AMAZON BASIN","BRAZIL");
+lower(141,152.1,"03.02 S    60.06 W","MANAUS","NAUS    /    GEODETIC STATION");
+lower(154,174.6,"VERTICAL MOTION   /   2014","GROUND HEIGHT","7-DAY MEDIANS    /    GAPS INTERPOLATED    /    JUNE BASELINE");
+if(t>152&&t<175){
+ double f=fade(153.,174.9,1.,t);
+ for(int i=0;i<6;i++)txt(to_string(i*20-10)+" MM",196,750-108*i,12,1.9,f*.94,0,1,.082);
+ string mon[]={"JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"};
+ for(int j=0;j<12;j++)txt(mon[j],960+1468.8*((j+.5)/12.-.5),806,12,2.1,f,0,.5,.092);
+ txt("JUNE TO NOVEMBER",1757,842,14,2.4,fade(166.5,174.7,.84,t),0,1);
+ txt("+ 65.4 MM",1757,886,37,2.3,fade(166.5,174.7,.84,t),1,1,.061);
+}
+lower(186.,194.4,"03   /   THE WAVE THAT CAME BACK","HUNGA TONGA","SOUTH PACIFIC    /    15 JAN 2022    /    RECONSTRUCTION");
+lower(205.,213.5,"ATMOSPHERIC PRESSURE","THE LAMB WAVE","WAVEFRONT RECONSTRUCTION");
+lower(216.4,224.9,"THE SHORT ROUTE","10 627 KM","TONGA TO LOUISIANA   /   9 H 23 MIN");
+if(t>=225.&&t<235.){
+ double f=fade(225.,235.,.98,t);
+ txt("182 STATIONS",330,102,27,2.1,f,0);
+ txt("TIME FROM ERUPTION   /   HOURS",330,165,13,2.6,f,0);
+ for(int i=0;i<5;i++)txt(to_string(i*8),292,803-i*168,14,2.,f,0,1);
+ for(int i=0;i<5;i++)txt(to_string(i*4000),333+i*1270.*4000/16000.,847,14,1.9,f,0,.5);
+ txt("DISTANCE FROM TONGA   /   KM",332,910,13,2.3,f,0);
+ txt("FIRST ARRIVAL",1600,738,14,2.45,f,0,1);
+ txt("SECOND ARRIVAL",1600,191,14,2.45,f,1,1);
+}
+lower(235.6,242.2,"THE OPPOSITE DIRECTION","WESTWARD","WAVEFRONT RECONSTRUCTION");
+lower(245.1,252.9,"NORTH AFRICA","THE ANTIPODE","OPPOSITE TONGA    /    ABOUT 20 000 KM");
+if(t>=253.&&t<266.){
+ double f=fade(253.2,265.86,1.,t);
+ txt("TWO ROUTES",123,215,31,2.3,f,0,0,.061);
+ txt("ONE RECEIVER",123,278,31,2.3,f,0,0,.061);
+ txt("SHORT ARC",123,466,14,3.,f,0);txt("10 627 KM",123,507,27,2.18,f,0);
+ txt("LONG ARC",123,626,14,3.,f,1);txt("29 403 KM",123,667,27,2.18,f,1);
+ txt("GREAT CIRCLE    /    SCHEMATIC",123,885,12,2.3,f,0);
+}
+lower(268.,278.1,"APPROACH FROM THE EAST","LOUISIANA","26 H 24 MIN AFTER ERUPTION");
