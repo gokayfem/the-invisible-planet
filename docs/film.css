@@ -1,0 +1,147 @@
+:root {
+  color-scheme: dark;
+  --gold: #edcb95;
+  --paper: #f7f2e7;
+  --line: #ffffff21;
+  --muted: #aba9a5;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--paper);
+  background: #090a0c;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  width: min(92%, 1440px, max(920px, calc((100svh - 238px) * 16 / 9)));
+  margin: 0 auto;
+  padding-bottom: 12px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 64% 76% at 58% 6%, #32251e66, transparent 85%);
+}
+a { text-decoration: none; color: inherit }
+button { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer }
+a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+header, footer, h1, nav, nav a { display: flex; align-items: center }
+header, footer { justify-content: space-between }
+header { height: clamp(68px, 8.2svh, 96px) }
+h1 {
+  margin: 0;
+  gap: 10px;
+  font: 400 clamp(20px, 1.65vw, 27px)/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+}
+h1 img { width: 1.62em; height: auto }
+nav { gap: clamp(18px, 3vw, 40px); color: #e1ddd6; font-size: 14px }
+nav a { min-height: 44px; gap: 6px }
+.arrow { color: var(--gold); transition: transform .2s ease }
+.compact { display: none }
+.stage {
+  position: relative;
+  background: #000;
+  aspect-ratio: 16/9;
+  box-shadow: 0 18px 60px #0005;
+}
+.stage::after { content: ""; position: absolute; inset: 0; border: 1px solid #ffffff19; pointer-events: none }
+video { width: 100%; height: 100%; display: block }
+.start { position: absolute; inset: 0; width: 100%; height: 100%; text-align: left }
+.action {
+  position: absolute;
+  top: 81%;
+  left: 26.8%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.2vw, 18px);
+  white-space: nowrap;
+  text-shadow: 0 2px 4px #000;
+}
+.disc {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 4vw, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #120f0c;
+  background: var(--paper);
+  transition: background .25s ease, transform .25s ease;
+}
+.disc svg { width: 42%; height: auto }
+.play-label { font-size: clamp(12px, 1vw, 16px); font-weight: 600; letter-spacing: .15em; text-transform: uppercase }
+.length, time { color: var(--gold); font: 12px/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .06em }
+.length { padding-left: clamp(9px, 1.2vw, 18px); border-left: 1px solid #f7f2e755 }
+.chapters { display: grid; grid-template-columns: 1fr 1fr 1.16fr 1.35fr; gap: clamp(12px, 2.3vw, 36px); margin: 24px 0 }
+.chapters button {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.05vw, 16px);
+  text-align: left;
+  text-wrap: balance;
+  font: 400 clamp(16px, 1.25vw, 20px)/1.15 Georgia, "Times New Roman", serif;
+}
+.chapters img {
+  width: clamp(68px, 6.8vw, 104px);
+  height: auto;
+  flex-shrink: 0;
+  opacity: .84;
+  outline: 1px solid #ffffff22;
+  outline-offset: -1px;
+  transition: opacity .2s, outline-color .2s;
+}
+time { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px }
+.chapters [aria-current] img { opacity: 1; outline-color: var(--gold) }
+.chapters [aria-current] time { color: var(--gold) }
+footer { border-top: 1px solid var(--line); padding: 15px 0 8px; color: var(--muted); font-size: 12px; gap: 7px }
+footer b { margin: 0 6px; color: var(--gold) }
+footer a { color: #d6d3cd; white-space: nowrap }
+#error a { text-decoration: underline }
+@media (hover: hover) {
+  a:hover, .chapters button:hover, .chapters button:hover time { color: var(--gold) }
+  a:hover .arrow { transform: translate(2px,-2px) }
+  .start:hover .disc { transform: scale(1.08); background: var(--gold) }
+  .chapters button:hover img { opacity: 1; outline-color: var(--gold) }
+}
+@media (max-width: 940px) {
+  .chapters { grid-template-columns: 1fr 1fr; gap: 20px 26px }
+  .chapters img { width: clamp(80px, 13vw, 115px) }
+  .chapters button { font-size: 18px }
+}
+@media (max-width: 620px) {
+  body { width: 91% }
+  header { height: 62px }
+  h1 { font-size: 18px; gap: 6px }
+  h1 img { width: 26px }
+  nav { gap: 16px; font-size: 12px }
+  nav a { gap: 3px }
+  .wide { display: none }
+  .compact { display: inline }
+  .stage { margin-inline: -4.94% }
+  .disc { width: clamp(32px, 8vw, 42px) }
+  .play-label { font-size: 10px; letter-spacing: .1em }
+  .length { font-size: 10px; padding-left: 7px }
+  .action { gap: 7px; top: 82% }
+  .chapters { gap: 18px; margin: 20px 0 }
+  .chapters button { font-size: 17px; flex-direction: column; align-items: stretch; gap: 9px }
+  .chapters img { width: 100% }
+  time { font-size: 11px; margin-bottom: 3px }
+  footer { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 12px }
+}
+@media (max-width: 370px) {
+  h1 { font-size: 16px }
+  h1 img, .length { display: none }
+  .chapters button { font-size: 16px }
+  footer { font-size: 11px }
+  footer b { margin: 0 3px }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  body { width: min(100%, 177.7778svh) }
+  .stage { margin-inline: 0 }
+  header, footer, .chapters { margin-inline: 14px }
+  header { height: 50px }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}

@@ -64,3 +64,14 @@ Run `bash scripts/cover.sh` after compiling to produce the artwork alone. Set `C
 - To inspect primary data, run `bash scripts/raw.sh` in a separate copy. The script checks downloaded bytes against `SHA256SUMS`. Live time series can change. After review, `PYTHONPATH=lib python3 scripts/data.py` followed by `PYTHONPATH=lib python3 scripts/rivers.py` regenerates the measurements, random field and land mask. This replaces fields in that copy. Run `PYTHONPATH=lib python3 scripts/volume.py` for the volume lattice and `PYTHONPATH=lib python3 scripts/terrain.py` to retrieve and filter the NOAA elevation data. The latter downloads about 395 MB and expands it locally.
 
 The five CSV files under `tables/` are readable exports of the exact scientific arrays in the snapshot. Run `PYTHONPATH=lib python3 scripts/tables.py` to regenerate them.
+
+## Web player
+
+[GitHub Pages](https://gokayfem.github.io/the-invisible-planet/) plays a 1080p H.264 encode of the 4K render with stereo AAC sound, selectable English captions and four chapter buttons. The shaders run offline on the production machine. The browser only needs a video player.
+
+The [Pages workflow](.github/workflows/pages.yml) downloads the [web edition](https://github.com/gokayfem/the-invisible-planet/releases/tag/v1.0.0), verifies its SHA-256 digest and publishes the contents of `docs/`. The movie stays out of Git history. To preview it locally from the repository root, run the following commands and open [localhost](http://127.0.0.1:8000/).
+
+```sh
+curl -fL https://github.com/gokayfem/the-invisible-planet/releases/download/v1.0.0/film-1080.mp4 -o docs/assets/film.mp4
+python3 -m http.server --bind 127.0.0.1 --directory docs 8000
+```
